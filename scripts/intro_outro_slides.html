@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QNX Apex-SDV — Intro &amp; Outro Slides</title>
+  <style>
+    :root {
+      --bg: #020714;
+      --cy: #00e5ff;
+      --sky: #38bdf8;
+      --in: #818cf8;
+      --em: #10b981;
+      --am: #fbbf24;
+      --tx: #e0f2fe;
+      --sub: #94a3b8;
+      --mono: 'Cascadia Mono', Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--tx); font-family: Inter, 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
+    #stage { position: fixed; inset: 0; display: grid; place-items: center; }
+    #deck {
+      width: 1920px; height: 1080px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 0%, #07163a, var(--bg) 70%);
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: drift 20s linear infinite;
+    }
+    @keyframes drift { to { background-position: 60px 60px; } }
+    .slide {
+      position: absolute; inset: 0; padding: 80px 100px;
+      display: flex; flex-direction: column; justify-content: center; gap: 36px;
+      opacity: 0; visibility: hidden; transition: opacity .5s ease;
+    }
+    .slide.on { opacity: 1; visibility: visible; }
+    .eyebrow { font-family: var(--mono); font-size: 24px; color: var(--cy); letter-spacing: 3px; }
+    h1 { font-size: 96px; font-weight: 850; line-height: 1.05; letter-spacing: -2px; }
+    .sub { font-size: 36px; color: var(--sub); max-width: 1450px; line-height: 1.35; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 12px; }
+    .glass {
+      background: rgba(6, 18, 42, .68);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 229, 255, .28);
+      border-radius: 22px; padding: 34px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .tag { font-family: var(--mono); font-size: 20px; color: var(--sky); }
+    .glass h3 { font-size: 32px; color: #f8fafc; }
+    .glass p { font-size: 24px; color: var(--sub); line-height: 1.4; }
+    .pills { display: flex; gap: 18px; flex-wrap: wrap; }
+    .pill {
+      padding: 14px 28px; border-radius: 99px; font-family: var(--mono); font-size: 24px;
+      border: 1px solid var(--em); color: var(--em); background: rgba(16, 185, 129, .1);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="deck">
+      <div class="grid"></div>
+      <section class="slide on" id="s1">
+        <div class="eyebrow">QNX OS 8.0 · AUTOMOTIVE &amp; MOBILITY</div>
+        <h1>QNX Apex-SDV</h1>
+        <p class="sub">The Self-Healing, Self-Tuning, Natural-Language Programmable Software-Defined Vehicle OS — with <strong>0.0 ms AI</strong> in the 100 Hz actuation loop.</p>
+        <div class="row">
+          <div class="glass"><span class="tag">TIER 0 · CORE 0 · 50f</span><h3>/dev/vehicle/*</h3><p>100 Hz deterministic C rule engine, grip/thermal solvers, and INV-* verifier.</p></div>
+          <div class="glass"><span class="tag">TIER 1 · CORE 1 · 40f</span><h3>Deployed Laya 421M</h3><p>~33 ms System 1 reflex router (auto vs. review) via ladecided /v1/systemone.</p></div>
+          <div class="glass"><span class="tag">TIER 2A · AI CORES · 10r</span><h3>qnx-vlm-pipeline</h3><p>Local quantized VLM (llama-server --mmproj) classifying road surfaces offline.</p></div>
+          <div class="glass"><span class="tag">TIER 2B · AI CORES · 12r</span><h3>qnx-agent-runtime</h3><p>Policy-gated ReAct sub-agents: PitWall, WrenchOS, and TorqueForge.</p></div>
+        </div>
+      </section>
+
+      <section class="slide" id="s2">
+        <div class="eyebrow">APACHE-2.0 · OPEN-SOURCE QNX OS 8.0 ECOSYSTEM</div>
+        <h1>Every AI Tier Earns Its Keep</h1>
+        <p class="sub">github.com/KhyatiNinad/qnx-apex-sdv · Grade C QEMU Emulated Prototype</p>
+        <div class="pills">
+          <span class="pill">qnx-vlm-pipeline (Library)</span>
+          <span class="pill">qnx-agent-runtime (SDK)</span>
+          <span class="pill">qnx-decision-inference (Deployed Laya)</span>
+          <span class="pill">qnx-agentic-kit (RT Lint &amp; Verify)</span>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let idx = 0;
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        slides[idx].classList.remove('on');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('on');
+      }
+    });
+  </script>
+</body>
+</html>

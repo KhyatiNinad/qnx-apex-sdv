@@ -1,0 +1,41 @@
+# QNX Apex-SDV — Fail-Closed Agent Policy (consumed by qnx_agent_runtime::sdk PolicyEngine)
+# Default deny: only explicitly listed tools are permitted, with Tier 0 /dev/vehicle/* verification.
+version: 1
+default_action: DENY
+rules:
+  - tool: read_vehicle_node
+    action: ALLOW
+    require_approval: false
+    description: Read-only telemetry from /dev/vehicle/{state,chassis,thermal,rules,events}
+  - tool: query_vlm_surface
+    action: ALLOW
+    require_approval: false
+    description: Query qnx-vlm-pipeline (llama-server --mmproj) for road surface classification
+  - tool: solve_chassis_dynamics
+    action: ALLOW
+    require_approval: false
+    description: Pure deterministic grip and weight-transfer solver
+  - tool: apply_chassis_tuning
+    action: ALLOW
+    require_approval: false
+    description: Apply bounded chassis tuning via DCMD_VEH_SET_CHASSIS (clamped by Tier 0)
+  - tool: query_slog2_logs
+    action: ALLOW
+    require_approval: false
+    description: Read recent slog2 entries for WrenchOS root-cause diagnosis
+  - tool: solve_thermal_envelope
+    action: ALLOW
+    require_approval: false
+    description: Pure deterministic thermal cutoff and limp-home range solver
+  - tool: respawn_qnx_subsystem
+    action: ALLOW
+    require_approval: true
+    description: Signal vehicle_rm supervisor thread to respawn faulted coolant_pump_drv
+  - tool: apply_limp_profile
+    action: ALLOW
+    require_approval: false
+    description: Apply bounded torque/HVAC derating via DCMD_VEH_SET_LIMP
+  - tool: compile_and_verify_rule
+    action: ALLOW
+    require_approval: false
+    description: Submit candidate JSON rule to /dev/vehicle/rules (INV-* deterministic verifier)

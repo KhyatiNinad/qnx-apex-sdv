@@ -1,0 +1,48 @@
+QNX Apex-SDV (qnx-apex-sdv)
+Copyright 2026 QNX Harness Adapter Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+Third-party and sibling components:
+
+1. qnx-vlm-pipeline
+   Source:  https://github.com/KhyatiNinad/qnx-vlm-pipeline
+   Licence: Apache License 2.0
+   Used by: Tier 2A VLM Worker (qnx_vlm_pipeline::vlm_core — FrameQueue, VlmPipeline, vlm_ipc.h) via git submodule deps/qnx-vlm-pipeline.
+
+2. qnx-agent-runtime
+   Source:  https://github.com/KhyatiNinad/qnx-agent-runtime
+   Licence: Apache License 2.0
+   Used by: Tier 2B ReAct Orchestrator & Tier 0 Safety Bounds (qnx_agent_runtime::sdk — agentd Session/ContextBuilder, agent-gwd PolicyEngine/ApprovalVerifier/AuditLogger, actuard Checker/ModeMachine/Watchdog) via git submodule deps/qnx-agent-runtime.
+
+3. qnx-decision-inference (Deployed Laya 421M)
+   Source:  https://github.com/KhyatiNinad/qnx-decision-inference
+   Licence: Apache License 2.0
+   Used by: Tier 1 System 1 Reflex Router (deployed ladecided /v1/systemone HTTP service or libladecide + ort_c_worker) running Laya 421M FP16.
+
+4. llama.cpp (QNX Official APK 0.0.9006-r1)
+   Source:  https://github.com/ggml-org/llama.cpp
+   Licence: MIT License
+   Used by: Out-of-process multimodal VLM inference (llama-server --mmproj) and local ReAct reasoning on QNX OS 8.0; not compiled from source.
+
+5. ONNX Runtime 1.24.4 (QNX Official APK 1.24.4-r0)
+   Source:  https://github.com/microsoft/onnxruntime
+   Licence: MIT License
+   Used by: Consumed by deployed Laya (ladecided / ort_c_worker) via pure-C ABI bridge; not compiled from source.
+
+6. jsmn (Minimal C JSON tokenizer)
+   Source:  https://github.com/zserge/jsmn
+   Licence: MIT License
+   Used by: Zero-allocation JSON rule & telemetry parsing in Tier 0 vehicle_rm.

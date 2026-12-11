@@ -1,0 +1,6 @@
+add_executable(test_apex_core test_apex_core.c)
+target_link_libraries(test_apex_core PRIVATE apex_core)
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang|QCC")
+    target_compile_options(test_apex_core PRIVATE -Wall -Wextra -Werror -Wpedantic)
+endif()
+add_test(NAME apex_core_unit_tests COMMAND test_apex_core)
