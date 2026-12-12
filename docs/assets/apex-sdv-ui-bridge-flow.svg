@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg-mesh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#f0fdf4"/>
+    </linearGradient>
+    <radialGradient id="orb-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9B6BFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#9B6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-green" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#39FF88" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#39FF88" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.74"/>
+    </linearGradient>
+    <linearGradient id="glass-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfeff" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#cffafe" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="glass-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="glass-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="glass-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#ede9fe" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="glass-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef2f2" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#fee2e2" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <filter id="glass-shadow" x="-5%" y="-8%" width="110%" height="122%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#00B8D4"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="660" rx="16" fill="url(#bg-mesh)"/>
+  <circle cx="180" cy="140" r="240" fill="url(#orb-cyan)"/>
+  <circle cx="590" cy="340" r="260" fill="url(#orb-violet)"/>
+  <circle cx="1020" cy="490" r="240" fill="url(#orb-green)"/>
+
+  <!-- Header -->
+  <rect x="40" y="24" width="38" height="38" rx="10" fill="url(#glass-cyan)" stroke="#00E5FF" stroke-width="2"/>
+  <circle cx="59" cy="43" r="6" fill="#00E5FF"/>
+  <text x="92" y="45" font-size="22" font-weight="700" fill="#0f172a">
+    QNX Apex-SDV — Cockpit UI, WebSocket Bridge &amp; QNX QEMU Wiring
+  </text>
+  <text x="92" y="67" font-size="13" fill="#475569">
+    Host React Cockpit (ApexSdvCockpit.tsx) ↔ apex_mock_bridge.py (ws://127.0.0.1:9092/apex) ↔ QNX OS 8.0 QEMU (SSH :2222)
+  </text>
+
+  <rect x="936" y="26" width="224" height="32" rx="16" fill="url(#glass-amber)" stroke="#FFB020" stroke-width="1.5"/>
+  <circle cx="954" cy="42" r="4.5" fill="#FFB020"/>
+  <text x="966" y="46.5" font-size="11.5" font-weight="600" fill="#92400e">Grade C — QEMU Emulated</text>
+
+  <!-- Column 1: Host Cockpit UI -->
+  <g filter="url(#glass-shadow)">
+    <rect x="40" y="100" width="300" height="475" rx="16" fill="url(#glass-card)" stroke="#00E5FF" stroke-width="2"/>
+  </g>
+  <rect x="56" y="116" width="110" height="22" rx="11" fill="#ecfeff" stroke="#00E5FF" stroke-width="1.2"/>
+  <text x="111" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">HOST BROWSER</text>
+  <text x="56" y="162" font-size="17" font-weight="700" fill="#0f172a">ApexSdvCockpit.tsx</text>
+  <text x="56" y="182" font-size="12" fill="#475569">Vite + React + TS · http://127.0.0.1:5173</text>
+
+  <rect x="56" y="200" width="268" height="92" rx="10" fill="url(#glass-cyan)" stroke="#00E5FF" stroke-width="1.2"/>
+  <text x="70" y="220" font-size="12.5" font-weight="700" fill="#0e7490">3-Column HUD Telemetry</text>
+  <text x="70" y="240" font-size="11.5" fill="#334155">• Laya System 1 Router (choice/score/noul)</text>
+  <text x="70" y="258" font-size="11.5" fill="#334155">• ReAct Sub-Agents (PitWall/WrenchOS/TorqueForge)</text>
+  <text x="70" y="276" font-size="11.5" fill="#334155">• 100 Hz Compiled Rules &amp; Service Chips</text>
+
+  <rect x="56" y="308" width="268" height="148" rx="10" fill="url(#glass-amber)" stroke="#FFB020" stroke-width="1.2"/>
+  <text x="70" y="328" font-size="12.5" font-weight="700" fill="#92400e">Upstream Scenario Triggers</text>
+  <text x="70" y="348" font-size="11" font-family="Consolas, monospace" fill="#1e293b">SCENARIO_WET_GRAVEL</text>
+  <text x="70" y="366" font-size="11" font-family="Consolas, monospace" fill="#1e293b">SCENARIO_PUMP_FAULT</text>
+  <text x="70" y="384" font-size="11" font-family="Consolas, monospace" fill="#1e293b">COMPILE_NL_RULE (prompt)</text>
+  <text x="70" y="402" font-size="11" font-family="Consolas, monospace" fill="#1e293b">TRIGGER_THERMAL_85 (86.4C)</text>
+  <text x="70" y="426" font-size="11" fill="#64748b">Live WebSocket or Local Sim Mode</text>
+  <text x="70" y="442" font-size="11" fill="#64748b">Auto-reconnect every 2.0s</text>
+
+  <rect x="56" y="472" width="268" height="84" rx="10" fill="url(#glass-green)" stroke="#39FF88" stroke-width="1.2"/>
+  <text x="70" y="492" font-size="12" font-weight="700" fill="#166534">Downstream State Sync (1.5s)</text>
+  <text x="70" y="512" font-size="11.5" fill="#334155">• qnx_live + 7 service health flags</text>
+  <text x="70" y="530" font-size="11.5" fill="#334155">• /dev/vehicle/state JSON snapshot</text>
+  <text x="70" y="548" font-size="11.5" fill="#334155">• vlm_surface &amp; rt_loop_jitter_us</text>
+
+  <!-- Column 2: Python WS Bridge -->
+  <g filter="url(#glass-shadow)">
+    <rect x="410" y="130" width="270" height="415" rx="16" fill="url(#glass-card)" stroke="#9B6BFF" stroke-width="2"/>
+  </g>
+  <rect x="426" y="146" width="128" height="22" rx="11" fill="#f5f3ff" stroke="#9B6BFF" stroke-width="1.2"/>
+  <text x="490" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">HOST WS BRIDGE</text>
+  <text x="426" y="192" font-size="17" font-weight="700" fill="#0f172a">apex_mock_bridge.py</text>
+  <text x="426" y="212" font-size="12" fill="#475569">ws://127.0.0.1:9092/apex</text>
+
+  <rect x="426" y="230" width="238" height="106" rx="10" fill="url(#glass-violet)" stroke="#9B6BFF" stroke-width="1.2"/>
+  <text x="440" y="250" font-size="12.5" font-weight="700" fill="#5b21b6">Live QNX Poll Loop</text>
+  <text x="440" y="270" font-size="11" fill="#334155">ssh -i ~/.ssh/qnx-target -p 2222</text>
+  <text x="440" y="288" font-size="11" fill="#334155">• cat /dev/vehicle/state</text>
+  <text x="440" y="306" font-size="11" fill="#334155">• sudo -n pidin -F '%a %b %N'</text>
+  <text x="440" y="324" font-size="11" fill="#334155">• /tmp/apex_agents_armed.flag</text>
+
+  <rect x="426" y="352" width="238" height="96" rx="10" fill="url(#glass-amber)" stroke="#FFB020" stroke-width="1.2"/>
+  <text x="440" y="372" font-size="12.5" font-weight="700" fill="#92400e">Scenario Dispatcher</text>
+  <text x="440" y="392" font-size="11" fill="#334155">Executes native QNX binaries</text>
+  <text x="440" y="410" font-size="11" fill="#334155">in /tmp/apex_verify/ on QEMU</text>
+  <text x="440" y="428" font-size="11" fill="#334155">&amp; prints Tier 0/1/2A/2B logs</text>
+
+  <rect x="426" y="464" width="238" height="64" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="440" y="486" font-size="12" font-weight="700" fill="#334155">--offline-mock Mode</text>
+  <text x="440" y="506" font-size="11" fill="#64748b">Host-only preview without QEMU</text>
+
+  <!-- Column 3: QNX OS 8.0 QEMU Target -->
+  <g filter="url(#glass-shadow)">
+    <rect x="750" y="100" width="410" height="475" rx="16" fill="url(#glass-card)" stroke="#39FF88" stroke-width="2"/>
+  </g>
+  <rect x="766" y="116" width="176" height="22" rx="11" fill="#f0fdf4" stroke="#39FF88" stroke-width="1.2"/>
+  <text x="854" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">QNX OS 8.0 QEMU (x86_64)</text>
+  <text x="766" y="162" font-size="17" font-weight="700" fill="#0f172a">Target Services (init_apex_rt.sh)</text>
+  <text x="766" y="182" font-size="12" fill="#475569">SSH 127.0.0.1:2222 (qnxuser + sudo -n)</text>
+
+  <!-- Tier 1 -->
+  <rect x="766" y="198" width="378" height="80" rx="10" fill="url(#glass-cyan)" stroke="#00E5FF" stroke-width="1.4"/>
+  <text x="780" y="218" font-size="12.5" font-weight="700" fill="#0e7490">Tier 1 · Core 1 · SCHED_FIFO 40/39/38</text>
+  <text x="780" y="238" font-size="11.5" fill="#334155">laya_router → ladecided (:8081/v1/systemone)</text>
+  <text x="780" y="256" font-size="11.5" fill="#334155">sim_telemetry (100 Hz EV plant) → auto vs. review</text>
+
+  <!-- Tier 2A -->
+  <rect x="766" y="292" width="378" height="80" rx="10" fill="url(#glass-violet)" stroke="#9B6BFF" stroke-width="1.4"/>
+  <text x="780" y="312" font-size="12.5" font-weight="700" fill="#5b21b6">Tier 2A · AI Cores 2–5 (0x3C) · SCHED_RR 10</text>
+  <text x="780" y="332" font-size="11.5" fill="#334155">vlm_worker (qnx-vlm-pipeline) → llama-server (:8080)</text>
+  <text x="780" y="350" font-size="11.5" fill="#334155">SmolVLM-256M / Qwen3.5-2B (--mmproj offline vision)</text>
+
+  <!-- Tier 2B -->
+  <rect x="766" y="386" width="378" height="80" rx="10" fill="url(#glass-amber)" stroke="#FFB020" stroke-width="1.4"/>
+  <text x="780" y="406" font-size="12.5" font-weight="700" fill="#92400e">Tier 2B · AI Cores 2–5 (0x3C) · SCHED_RR 12</text>
+  <text x="780" y="426" font-size="11.5" fill="#334155">apex_agents (qnx-agent-runtime + apex_policy.yaml)</text>
+  <text x="780" y="444" font-size="11.5" fill="#334155">PitWall · WrenchOS · TorqueForge (HMAC + Audit)</text>
+
+  <!-- Tier 0 -->
+  <rect x="766" y="480" width="378" height="80" rx="10" fill="url(#glass-green)" stroke="#39FF88" stroke-width="1.6"/>
+  <text x="780" y="500" font-size="12.5" font-weight="700" fill="#166534">Tier 0 · Core 0 · SCHED_FIFO 50 (mlockall)</text>
+  <text x="780" y="520" font-size="11.5" fill="#334155">vehicle_rm (/dev/vehicle/{state,chassis,thermal,rules,events})</text>
+  <text x="780" y="538" font-size="11.5" fill="#334155">coolant_pump_drv (slay &amp; respawn) · slog2info -w</text>
+
+  <!-- Fault badge on Tier 0 -->
+  <rect x="1032" y="488" width="100" height="20" rx="10" fill="url(#glass-red)" stroke="#FF3D3D" stroke-width="1.2"/>
+  <text x="1082" y="502" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">0.0 ms AI</text>
+
+  <!-- Arrows: UI <-> Bridge -->
+  <path d="M 340 375 L 410 375" fill="none" stroke="#D97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="375" y="366" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">WS Cmd</text>
+
+  <path d="M 410 510 L 340 510" fill="none" stroke="#16A34A" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="375" y="501" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534">1.5s JSON</text>
+
+  <!-- Arrows: Bridge <-> QNX -->
+  <path d="M 680 280 L 750 280" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#arr-violet)" marker-start="url(#arr-violet)"/>
+  <text x="715" y="268" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5b21b6">SSH Poll</text>
+
+  <path d="M 680 400 L 750 400" fill="none" stroke="#D97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="715" y="390" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92400e">Dispatch</text>
+
+  <!-- Footer -->
+  <text x="40" y="622" font-size="12" fill="#475569">
+    Palette: #00E5FF (Tier 1 / UI) · #39FF88 (Tier 0 RT) · #FFB020 (Tier 2B Agents) · #9B6BFF (Tier 2A VLM / Bridge) · #FF3D3D (Fault / Invariant)
+  </text>
+  <text x="40" y="642" font-size="11.5" fill="#64748b">
+    Trademark Notice: "QNX" is a descriptive term only. Not affiliated with BlackBerry Limited or QNX Software Systems.
+  </text>
+</svg>

@@ -89,24 +89,32 @@ int main(int argc, char* argv[]) {
     std::string nl_prompt;
     bool demo_mode = false;
 
-    for (int i = 1; i < argc; ++i) {
-        if (std::strcmp(argv[i], "--laya-url") == 0 && i + 1 < argc) {
-            laya_url = argv[++i];
-        } else if (std::strcmp(argv[i], "--prompt") == 0 && i + 1 < argc) {
-            nl_prompt = argv[++i];
-        } else if (std::strcmp(argv[i], "--demo") == 0) {
-            demo_mode = true;
-        }
-    }
-
-    laya::Calibration cal(-1.2, 0.1);
-
     apex_vehicle_state_t st{};
     st.speed_kph = 78.0f;
     st.surface = APEX_SURF_DRY_TARMAC;
     st.pump_alive = 1;
     st.slip_ratio = 0.04f;
     st.inverter_c = 64.0f;
+
+    for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--laya-url") == 0 && i + 1 < argc) {
+            laya_url = argv[++i];
+        } else if (std::strcmp(argv[i], "--prompt") == 0 && i + 1 < argc) {
+            nl_prompt = argv[++i];
+        } else if (std::strcmp(argv[i], "--surface") == 0 && i + 1 < argc) {
+            const char* s = argv[++i];
+            if (std::strcmp(s, "WET_GRAVEL") == 0) st.surface = APEX_SURF_WET_GRAVEL;
+            else if (std::strcmp(s, "MUD") == 0) st.surface = APEX_SURF_MUD;
+            else if (std::strcmp(s, "ICE") == 0) st.surface = APEX_SURF_ICE;
+            else st.surface = APEX_SURF_DRY_TARMAC;
+        } else if (std::strcmp(argv[i], "--slip") == 0 && i + 1 < argc) {
+            st.slip_ratio = std::strtof(argv[++i], nullptr);
+        } else if (std::strcmp(argv[i], "--demo") == 0) {
+            demo_mode = true;
+        }
+    }
+
+    laya::Calibration cal(-1.2, 0.1);
 
     if (demo_mode) {
         const auto r1 = evaluate_system1(st, "", cal);

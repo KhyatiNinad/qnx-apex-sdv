@@ -16,13 +16,15 @@ Software-Defined Vehicles (SDVs) face a structural conflict between AI adaptabil
 
 **QNX Apex-SDV** resolves this on **QNX OS 8.0** by modeling the vehicle as a **4-Tier Cognitive-Deterministic OS** where every AI tier earns its keep and **zero AI runs in the 100 Hz actuation loop**.
 
+![QNX Apex-SDV 4-Tier Cognitive-Deterministic Architecture](docs/assets/apex-sdv-architecture.svg)
+
 ---
 
 ## Business Value & Real-World Impact
 
-1. **Calibrated System 1 Reflexes (~33 ms) vs. Escalated Reasoning:** Routine highway cruising stays in **Laya** `route: "auto"` (0 ReAct steps). Only novel terrain, elevated fault scores, or natural-language requests escalate to `route: "review"`.
-2. **Adaptive AWD & Regen Dynamics (`PitWall`):** Combines local VLM road-surface perception (`WET_GRAVEL`, `MUD`, `ICE`) with deterministic grip and weight-transfer equations to tune torque split and regen braking without cloud connectivity.
-3. **Self-Healing Subsystem Recovery (`WrenchOS`):** Distinguishes root causes from downstream thermal symptoms by inspecting `/dev/vehicle/thermal` and `slog2`, respawns crashed QNX user-space drivers, and computes exact safe limp-home range.
+1. **Calibrated System 1 Reflexes (~33 ms, Grade C) vs. Escalated Reasoning:** Routine highway cruising stays in **Laya** `route: "auto"` (0 ReAct steps). Only novel terrain, elevated fault scores, or natural-language requests escalate to `route: "review"`.
+2. **Adaptive AWD & Regen Dynamics (`PitWall`):** Combines local VLM road-surface perception (`WET_GRAVEL`, `MUD`, `ICE`) with deterministic grip and weight-transfer equations to tune torque split (`50/50`) and regen braking (`35%`) without cloud connectivity.
+3. **Self-Healing Subsystem Recovery (`WrenchOS`):** Distinguishes root causes from downstream thermal symptoms by inspecting `/dev/vehicle/thermal` and `slog2`, respawns crashed QNX user-space drivers (`coolant_pump_drv`), and applies bounded limp-home profiles (`1.2 kW` HVAC cap).
 4. **Safe Natural-Language Programmability (`TorqueForge`):** Compiles plain-language requests into typed JSON state-machine rules validated against hard safety invariants (`INV-LIGHT-01`, `INV-MIRROR-01`, `INV-VEL-01`, `INV-TORQUE-01`). Rejected rules self-correct and hot-deploy to the 100 Hz C engine with **0.0 ms runtime AI latency**.
 
 ---
@@ -34,7 +36,7 @@ QNX Apex-SDV runs a continuous **3-Act EV Drive** 100% offline on QNX OS 8.0:
 - **Tier 0 (`/dev/vehicle/*` — `vehicle_rm`):** A hard real-time QNX Resource Manager (`SCHED_FIFO` prio 50, dedicated RT core via `ThreadCtl(_NTO_TCTL_RUNMASK)`, `mlockall`) exposing `/dev/vehicle/{state,chassis,thermal,rules,events}`. Executes compiled JSON rules and deterministic grip/thermal physics at **100 Hz** with `actuard` bounds enforcement (`qnx-agent-runtime` SDK).
 - **Tier 1 (`laya_router` + `sim_telemetry`):** Evaluates live telemetry via our deployed **Laya 421M** service (`qnx-decision-inference` `ladecided` `/v1/systemone`) using typed primitives (`choice`, `score`, `noul`) and conformal `auto` vs. `review` routing.
 - **Tier 2A (`vlm_worker`):** Reuses **`qnx-vlm-pipeline`** (`qnx_vlm_pipeline::vlm_core`: `FrameQueue` + `VlmPipeline`) talking to QNX's official `llama.cpp` (`0.0.9006-r1`) APK (`llama-server --mmproj`) for offline road-surface classification.
-- **Tier 2B (`react_orchestrator` + 3 Sub-Agents):** Built on **`qnx-agent-runtime`** (`qnx_agent_runtime::sdk` policy-gated ReAct loop, `ApprovalVerifier`, `AuditLogger`), dispatching `PitWall`, `WrenchOS`, and `TorqueForge` over structured QNX tool contracts.
+- **Tier 2B (`apex_agents` + 3 Sub-Agents):** Built on **`qnx-agent-runtime`** (`qnx_agent_runtime::sdk` policy-gated ReAct loop, `ApprovalVerifier`, `AuditLogger`), dispatching `PitWall`, `WrenchOS`, and `TorqueForge` over structured QNX tool contracts.
 
 ---
 
@@ -46,7 +48,7 @@ Rather than building monolithic demo glue, `qnx-apex-sdv` composes our modular Q
 - **[`qnx-agent-runtime`](https://github.com/KhyatiNinad/qnx-agent-runtime) (SDK):** Linked via `qnx_agent_runtime::sdk` for policy-gated ReAct execution (`agentd` + `agent-gwd`), single-use HMAC `ApprovalVerifier`, SHA-256 `AuditLogger`, and `actuard` safety bounds.
 - **[`qnx-decision-inference`](https://github.com/KhyatiNinad/qnx-decision-inference) (Deployed Laya):** Deployed `ladecided` (`/v1/systemone`) / `libladecide` running Laya 421M FP16 on QNX's `onnxruntime` (`1.24.4-r0`) APK.
 - **[`qnx-agentic-kit`](https://github.com/KhyatiNinad/qnx-agentic-kit):** Used for QNX 8.0 API grounding, `qnx_rt_lint` (R01–R09) verification, and cross-compile/QEMU checks.
-- **QNX Apex-SDV Cockpit (`ui/`):** React + TypeScript dashboard (`ApexSdvCockpit.tsx`) streaming live telemetry over WebSocket (`ws://127.0.0.1:9092/apex`).
+- **QNX Apex-SDV Cockpit (`ui/`):** React + TypeScript HUD cockpit (`ApexSdvCockpit.tsx`) streaming live telemetry over WebSocket (`ws://127.0.0.1:9092/apex`).
 
 ---
 
@@ -73,7 +75,7 @@ Rather than building monolithic demo glue, `qnx-apex-sdv` composes our modular Q
 
 ## Accomplishments We're Proud Of
 
-* **Every AI Tier Earns Its Keep:** Clear separation between ~33 ms System 1 (`Laya`), on-demand VLM (`qnx-vlm-pipeline`), bounded ReAct sub-agents (`qnx-agent-runtime`), and 0.0 ms AI 100 Hz C execution.
+* **Every AI Tier Earns Its Keep:** Clear separation between ~33 ms System 1 (`Laya`, Grade C), on-demand VLM (`qnx-vlm-pipeline`), bounded ReAct sub-agents (`qnx-agent-runtime`), and 0.0 ms AI 100 Hz C execution.
 * **Live Self-Healing & Self-Correction on QNX 8.0:** Demonstrating both a real user-space driver crash/respawn (`WrenchOS`) and an `INV-LIGHT-01` NL rule rejection + automatic self-correction (`TorqueForge`) in one continuous drive.
 
 ---
@@ -89,3 +91,4 @@ Rather than building monolithic demo glue, `qnx-apex-sdv` composes our modular Q
 
 * **Timing Methodology:** All latency figures reported in QEMU represent **Grade C — QEMU Emulated** software-emulation measurements, not bare-metal worst-case execution time (WCET).
 * **Safety & Prototype Notice:** QNX Apex-SDV is an open-source research and simulation prototype on QNX OS 8.0 QEMU, not a homologated vehicle or safety-certified ECU.
+* **Trademark Notice:** `"QNX"` is a descriptive term only. This project is not affiliated with, sponsored by, or endorsed by BlackBerry Limited or QNX Software Systems.

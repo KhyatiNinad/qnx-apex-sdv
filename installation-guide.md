@@ -1,7 +1,7 @@
 # Installation & Build Guide — QNX Apex-SDV (`qnx-apex-sdv`)
 
 > **Target:** QNX OS 8.0 (SDP 8.0.0) on QEMU `x86_64` KVM (`QSTI` image) or `aarch64le`  
-> **Prerequisites:** See [`../SHARED.md`](../SHARED.md) and [`docs/qnx-environment-setup.md`](docs/qnx-environment-setup.md) for WSL2, QNX SDP 8.0, QEMU/KVM, and APK installation.
+> **Prerequisites:** See [`docs/QNX_SETUP.md`](docs/QNX_SETUP.md) for WSL2, QNX SDP 8.0, QEMU/KVM, `qnxuser` SSH, `sudo -n`, APK installation, and model setup.
 
 ---
 
@@ -25,8 +25,10 @@ Install the official QNX 8.0 APKs (never compile `llama.cpp` or `onnxruntime` fr
 apk update && apk add llama.cpp onnxruntime
 ```
 
-Download quantized models onto QNX target storage (`/data/models/`, never committed to git):
-- **VLM (`qnx-vlm-pipeline` / `llama-server --mmproj`):** `Qwen3.5-2B-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf`
+Download quantized models onto QNX target storage (`/data/home/qnxuser/models/` or `/data/models/`, never committed to git):
+- **VLM (`qnx-vlm-pipeline` / `llama-server --mmproj`, configurable via `VLM_MODEL`):**
+  - `VLM_MODEL=smol` *(default, `<5s` QEMU CPU)*: `SmolVLM-256M-Instruct-Q8_0.gguf` + `mmproj-SmolVLM-256M-Instruct-f16.gguf`
+  - `VLM_MODEL=qwen3.5-2b`: `Qwen3.5-2B-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf`
 - **Deployed Laya 421M (`qnx-decision-inference` / `ladecided`):** `model_fp16.onnx` + `model_fp16.onnx_data` (from `onnx-community/laya-typed-decisions-ONNX`)
 
 ---
@@ -61,10 +63,11 @@ cmake --build build-qnx -j
 Forward SSH (`2222`) and Cockpit WebSocket (`9092`) when launching QEMU, then start:
 
 1. **Tier 2A `llama-server` (`:8080`, pinned to AI cores `2–5` on 6-vCPU QEMU via `on -R 0x3C`, or `0x0C` on 4-vCPU QEMU):**
+   *(Default `VLM_MODEL=smol` for `<5s` QEMU CPU inference; pass `VLM_MODEL=qwen3.5-2b` to `init_apex_rt.sh` to switch.)*
    ```sh
-   on -R 0x3C -p 10r llama-server -m /data/models/Qwen3.5-2B-UD-Q4_K_XL.gguf \
-     --mmproj /data/models/mmproj-F16.gguf \
-     --jinja -c 8192 -t 4 -np 1 --image-max-tokens 256 \
+   on -R 0x3C -p 10r llama-server -m /data/home/qnxuser/models/SmolVLM-256M-Instruct-Q8_0.gguf \
+     --mmproj /data/home/qnxuser/models/mmproj-SmolVLM-256M-Instruct-f16.gguf \
+     --no-mmap --no-warmup --jinja -c 1024 -t 4 -np 1 --image-max-tokens 64 \
      --host 127.0.0.1 --port 8080 &
    ```
 2. **Tier 1 Deployed Laya (`ladecided` on `:8081`, pinned to Core `1` at `SCHED_FIFO` prio `39` to prevent priority inversion):**

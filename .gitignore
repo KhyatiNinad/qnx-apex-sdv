@@ -29,3 +29,6 @@ models/*.onnx_data
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Generated submission videos & images
+submissions/

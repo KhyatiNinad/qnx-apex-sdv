@@ -18,12 +18,20 @@ Modern Software-Defined Vehicles face a structural tension between intelligence 
 **QNX Apex-SDV resolves this via strict 4-Tier Neuro-Symbolic Separation on QNX OS 8.0:**
 
 - **Tier 0 — Deterministic Physics & 100 Hz Rule Engine (`/dev/vehicle/*`):** Native QNX Resource Manager (`vehicle_rm`, `SCHED_FIFO` prio 50, dedicated RT core via `ThreadCtl(_NTO_TCTL_RUNMASK)`, `mlockall`) running compiled JSON state-machine rules at **100 Hz with 0.0 ms runtime AI latency**, executing grip/thermal physics solvers, enforcing hard invariants (`INV-LIGHT-01`, `INV-MIRROR-01`, `INV-VEL-01`, `INV-TORQUE-01`), and latching safety limits via `qnx-agent-runtime` (`actuard`).
-- **Tier 1 — Deployed Laya System 1 Reflex Router (`laya_router` + `sim_telemetry`):** Evaluates live vehicle telemetry and optional driver text in a single pass (~33 ms target) via our deployed **Laya 421M** service (`qnx-decision-inference` `ladecided` `/v1/systemone` / `libladecide`) using typed primitives (`choice`, `score`, `noul`). Routine cruising stays `route: "auto"` (0 ReAct steps); novel terrain, faults, or NL rule requests escalate to `route: "review"`.
-- **Tier 2A — Local Quantized VLM (`vlm_worker`):** Reuses [`qnx-vlm-pipeline`](https://github.com/KhyatiNinad/qnx-vlm-pipeline) (`qnx_vlm_pipeline::vlm_core` — `FrameQueue`, `VlmPipeline`, `vlm_ipc.h`) talking to QNX's official `llama.cpp` (`0.0.9006-r1`) APK (`llama-server --mmproj`) to classify road surfaces (`DRY_TARMAC`, `WET_GRAVEL`, `MUD`, `ICE`) and underhood scenes on demand.
-- **Tier 2B — Native QNX ReAct Orchestrator + 3 Sub-Agents (`react_orchestrator`):** Built on [`qnx-agent-runtime`](https://github.com/KhyatiNinad/qnx-agent-runtime) (`qnx_agent_runtime::sdk` — policy-gated tool mediation, `ApprovalVerifier`, `AuditLogger`, bounded context), dispatching:
+- **Tier 1 — Deployed Laya System 1 Reflex Router (`laya_router` + `sim_telemetry`):** Evaluates live vehicle telemetry and optional driver text in a single pass (~33 ms target, Grade C) via our deployed **Laya 421M** service (`qnx-decision-inference` `ladecided` `/v1/systemone` / `libladecide`) using typed primitives (`choice`, `score`, `noul`). Routine cruising stays `route: "auto"` (0 ReAct steps); novel terrain, faults, or NL rule requests escalate to `route: "review"`.
+- **Tier 2A — Local Quantized VLM (`vlm_worker`):** Reuses [`qnx-vlm-pipeline`](https://github.com/KhyatiNinad/qnx-vlm-pipeline) (`qnx_vlm_pipeline::vlm_core` — `FrameQueue`, `VlmPipeline`, `vlm_ipc.h`) talking to QNX's official `llama.cpp` (`0.0.9006-r1`) APK (`llama-server --mmproj`) to classify road surfaces (`DRY_TARMAC`, `WET_GRAVEL`, `MUD`, `ICE`) and underhood scenes offline.
+- **Tier 2B — Native QNX ReAct Orchestrator + 3 Sub-Agents (`apex_agents`):** Built on [`qnx-agent-runtime`](https://github.com/KhyatiNinad/qnx-agent-runtime) (`qnx_agent_runtime::sdk` — policy-gated tool mediation, `ApprovalVerifier`, `AuditLogger`, bounded context), dispatching:
   1. **`PitWall`:** Fuses VLM surface + slip/yaw telemetry to tune AWD torque split and regen braking via `/dev/vehicle/chassis`.
   2. **`WrenchOS`:** Diagnoses cascading faults via `/dev/vehicle/thermal` and `slog2`, computes safe thermal/range envelopes, respawns crashed QNX user-space drivers, and applies bounded limp-home profiles.
   3. **`TorqueForge`:** Compiles natural-language driver rules into typed JSON state machines, catches invariant violations (`INV-LIGHT-01`), self-corrects, and hot-deploys to the 100 Hz C engine via `/dev/vehicle/rules`.
+
+---
+
+## Architecture & Deployment Topology
+
+![QNX Apex-SDV 4-Tier Cognitive-Deterministic Architecture](docs/assets/apex-sdv-architecture.svg)
+
+![QNX Apex-SDV Deployment Topology](docs/assets/apex-sdv-deployment-topology.svg)
 
 ---
 
@@ -45,7 +53,7 @@ Rather than re-implementing VLM transport, decision inference, or agent safety m
 - **Target:** QEMU `x86_64` with KVM (`QSTI` image, 6 vCPUs, 8 GB RAM, SSH `127.0.0.1:2222`, Cockpit WebSocket `9092` forwarded)
 - **Toolchain:** QNX SDP 8.0 `qcc` / `q++` (`gcc_ntox86_64` / `gcc_ntoaarch64le`), CMake 3.20+, Node.js 18+ (for `ui/`)
 
-See **[`installation-guide.md`](installation-guide.md)** for full setup, build, QEMU launch, and UI instructions, and **[`implementation-plan.md`](implementation-plan.md)** for the phase-wise engineering plan.
+See **[`docs/QNX_SETUP.md`](docs/QNX_SETUP.md)** for QNX SDP 8.0, QEMU/KVM, `qnxuser` SSH key, `sudo -n`, and `SmolVLM-256M` / `Qwen3.5-2B` / `ladecided` setup, **[`installation-guide.md`](installation-guide.md)** for build and launch steps, and **[`docs/DEVELOPER_GUIDE.md`](docs/DEVELOPER_GUIDE.md)** for Cockpit UI, WebSocket bridge, and demo commands.
 
 ---
 
@@ -53,10 +61,13 @@ See **[`installation-guide.md`](installation-guide.md)** for full setup, build, 
 
 | Document | Purpose |
 |---|---|
-| [`implementation-plan.md`](implementation-plan.md) | Phase-wise LLD & build plan (QNX 8.0 APIs, `SCHED_FIFO` + `RUNMASK` isolation, `/dev/vehicle/*` RMs, SDK/library/Laya wiring, React Cockpit) |
-| [`hackathon-entry.md`](hackathon-entry.md) | Automotive & Mobility submission narrative, business value, and QNX OS 8.0 file map |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | 4-tier neuro-symbolic architecture, QNX OS 8.0 primitives (`SCHED_FIFO`/`RUNMASK`/`resmgr_attach`), dataflow, and composable submodules |
+| [`docs/DEVELOPER_GUIDE.md`](docs/DEVELOPER_GUIDE.md) | File roles, Cockpit UI ↔ `apex_mock_bridge.py` (`:9092`) ↔ QNX QEMU wiring, and demo/verification commands |
+| [`docs/QNX_SETUP.md`](docs/QNX_SETUP.md) | QNX SDP 8.0, QEMU/KVM, `qnxuser` SSH key & `sudo -n`, `SmolVLM-256M`, `Qwen3.5-2B`, and `ladecided` setup |
+| [`implementation-plan.md`](implementation-plan.md) | Low-level design & build architecture (QNX 8.0 APIs, `SCHED_FIFO` + `RUNMASK` isolation, `/dev/vehicle/*` RMs, SDK/library/Laya wiring, React Cockpit) |
+| [`hackathon-entry.md`](hackathon-entry.md) | Automotive & Mobility submission narrative, business value, and QNX OS 8.0 primitive map |
 | [`installation-guide.md`](installation-guide.md) | Step-by-step host build, QNX cross-compile, deployed Laya + `llama-server` setup, and Cockpit UI launch |
-| [`demo-video.md`](demo-video.md) | 2:55 3-Act EV Drive 80/20 video script, OBS layout, intro/outro HTML slides, and copy-paste QNX commands |
+| [`demo-video.md`](demo-video.md) | `2:55` 3-Act EV Drive 80/20 video script, intro/outro voiceover, OBS layout, and copy-paste recording commands |
 | [`submission-images.md`](submission-images.md) | 6 submission screenshots/diagrams with dimensions and captions |
 | [`test-plan.md`](test-plan.md) | Verification matrix (`TC-01`–`TC-06`), unit/integration/fault/invariant-rejection tests |
 | [`repo.md`](repo.md) | Standalone repository layout and submodule/model matrix for `github.com/KhyatiNinad/qnx-apex-sdv` |

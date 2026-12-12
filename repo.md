@@ -1,7 +1,7 @@
 # Repo Layout: `qnx-apex-sdv`
 
 > Standalone repository target: `https://github.com/KhyatiNinad/qnx-apex-sdv`  
-> See [SHARED.md](../SHARED.md) for APK versions, model URLs, licence matrix, and git workflow.  
+> See [docs/QNX_SETUP.md](docs/QNX_SETUP.md) for QNX SDP 8.0, QEMU/KVM, APK, and model setup.  
 > See [installation-guide.md](installation-guide.md) for all build, run, and test commands.
 
 ---
@@ -55,8 +55,10 @@ qnx-apex-sdv/
 │   ├── integration/                     # /dev/vehicle/* devctl, Laya/VLM/Agent SDK wiring tests
 │   └── fault_injection/                 # Coolant pump SIGKILL + respawn, AI-core CPU storm, unsafe NL suite
 ├── docs/
-│   ├── assets/                          # Architecture SVGs
-│   └── qnx-environment-setup.md         # WSL2 + QNX SDP 8.0 + QEMU/KVM setup guide
+│   ├── assets/                          # Architecture & UI/bridge flow SVGs
+│   ├── ARCHITECTURE.md                  # 4-tier architecture, QNX OS 8.0 primitives & dataflow
+│   ├── DEVELOPER_GUIDE.md               # File roles, Cockpit UI <-> WS bridge & demo commands
+│   └── QNX_SETUP.md                     # Self-contained WSL2 + QNX SDP 8.0 + QEMU/KVM & model setup
 └── submissions/
     ├── images/                          # 6 submission images per submission-images.md
     └── video/                           # 2:55 1080p60 demo video per demo-video.md

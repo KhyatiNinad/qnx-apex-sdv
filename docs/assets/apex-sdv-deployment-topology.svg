@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Rajdhani, Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <!-- Light frosted-glass canvas with intro video accent orbs -->
+    <linearGradient id="bg-mesh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4fbff"/>
+      <stop offset="50%" stop-color="#eef7ff"/>
+      <stop offset="100%" stop-color="#f0fdf6"/>
+    </linearGradient>
+    <radialGradient id="orb-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-emerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#39FF88" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#39FF88" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9B6BFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#9B6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFB020" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFB020" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glass-white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.74"/>
+    </linearGradient>
+    <linearGradient id="glass-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfeff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#cffafe" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="glass-emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="glass-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#ede9fe" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="glass-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <filter id="glass-shadow" x="-6%" y="-10%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#05080C" flood-opacity="0.08"/>
+    </filter>
+    <filter id="chip-shadow" x="-6%" y="-10%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#05080C" flood-opacity="0.05"/>
+    </filter>
+
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#009bb3"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Ambient Orbs -->
+  <rect width="1200" height="620" rx="16" fill="url(#bg-mesh)"/>
+  <circle cx="190" cy="140" r="230" fill="url(#orb-violet)"/>
+  <circle cx="600" cy="320" r="270" fill="url(#orb-cyan)"/>
+  <circle cx="990" cy="150" r="220" fill="url(#orb-amber)"/>
+  <circle cx="970" cy="490" r="230" fill="url(#orb-emerald)"/>
+
+  <!-- Subtle HUD grid lines -->
+  <path d="M 0 120 H 1200 M 0 240 H 1200 M 0 360 H 1200 M 0 480 H 1200 M 240 0 V 620 M 480 0 V 620 M 720 0 V 620 M 960 0 V 620"
+        stroke="#00E5FF" stroke-opacity="0.07" stroke-width="1"/>
+
+  <!-- Header & Intro-Video Reticle Emblem -->
+  <g transform="translate(42, 22)">
+    <circle cx="20" cy="20" r="18" fill="#ecfeff" stroke="#00B8D4" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <circle cx="20" cy="20" r="12" fill="none" stroke="#10B981" stroke-width="1.8"/>
+    <path d="M13 24 L20 12 L27 24 L20 21 Z" fill="#00B8D4" fill-opacity="0.28" stroke="#00838F" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <text x="94" y="45" font-size="23" font-weight="700" fill="#05080C" letter-spacing="-0.2">
+    QNX Apex-SDV — Deployment Topology
+  </text>
+  <text x="94" y="67" font-size="13.5" font-weight="600" fill="#475569">
+    Developer Workstation → QNX SDP 8.0 Host &amp; Cockpit UI → QNX OS 8.0 Target (QEMU KVM / Hardware)
+  </text>
+
+  <!-- Grade C Pill -->
+  <rect x="936" y="25" width="222" height="32" rx="16" fill="url(#glass-amber)" stroke="#FFB020" stroke-width="1.4"/>
+  <circle cx="954" cy="41" r="4.5" fill="#FFB020"/>
+  <text x="966" y="45.5" font-size="12" font-weight="700" fill="#92400e">Grade C — QEMU Emulated</text>
+
+  <!-- Column 1: Developer Workstation -->
+  <g filter="url(#glass-shadow)">
+    <rect x="44" y="96" width="324" height="476" rx="14" fill="url(#glass-white)" stroke="#bae6fd" stroke-width="1.2"/>
+    <rect x="44" y="96" width="324" height="5" rx="2.5" fill="#9B6BFF"/>
+    <text x="64" y="130" font-size="16" font-weight="700" fill="#05080C">1. Developer Workstation</text>
+    <text x="64" y="149" font-size="11.5" font-weight="600" fill="#64748b">IDE + QNX Agentic Kit + Submodules</text>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="64" y="168" width="284" height="114" rx="10" fill="url(#glass-violet)" stroke="#c4b5fd" stroke-width="1.1"/>
+      <text x="80" y="191" font-size="13" font-weight="700" fill="#5b21b6">RT Lint &amp; Host Verification</text>
+      <text x="80" y="213" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">qnx_rt_lint (Rules R01–R09)</text>
+      <text x="80" y="232" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">ctest (host-release / host-asan)</text>
+      <text x="80" y="251" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">test_apex_core · test_e2e_3acts</text>
+      <text x="80" y="270" font-size="10.5" fill="#475569">Zero-malloc C11 100 Hz verifier</text>
+    </g>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="64" y="298" width="284" height="130" rx="10" fill="url(#glass-cyan)" stroke="#67e8f9" stroke-width="1.1"/>
+      <text x="80" y="321" font-size="13" font-weight="700" fill="#0e7490">Composable QNX Submodules (deps/)</text>
+      <text x="80" y="343" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">qnx-vlm-pipeline (vlm_core)</text>
+      <text x="80" y="362" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">qnx-agent-runtime (sdk / actuard)</text>
+      <text x="80" y="381" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">qnx-decision-inference (Laya)</text>
+      <text x="80" y="405" font-size="10.5" fill="#475569">Pure C11 core + typed AI adapters</text>
+    </g>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="64" y="444" width="284" height="110" rx="10" fill="url(#glass-emerald)" stroke="#6ee7b7" stroke-width="1.1"/>
+      <text x="80" y="467" font-size="13" font-weight="700" fill="#065f46">Signed Policy &amp; Safety Invariants</text>
+      <text x="80" y="489" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">qnx_runtime/configs/apex_policy.yaml</text>
+      <text x="80" y="508" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">INV-LIGHT-01 · MIRROR-01 · VEL-01</text>
+      <text x="80" y="528" font-size="10.5" fill="#475569">Fail-closed tool &amp; rule governance</text>
+    </g>
+  </g>
+
+  <!-- Column 2: QNX SDP 8.0 Host & Cockpit -->
+  <g filter="url(#glass-shadow)">
+    <rect x="420" y="96" width="330" height="476" rx="14" fill="url(#glass-white)" stroke="#bae6fd" stroke-width="1.2"/>
+    <rect x="420" y="96" width="330" height="5" rx="2.5" fill="#00B8D4"/>
+    <text x="440" y="130" font-size="16" font-weight="700" fill="#05080C">2. QNX Host &amp; Cockpit Bridge</text>
+    <text x="440" y="149" font-size="11.5" font-weight="600" fill="#64748b">WSL2 / Linux Host (QNX SDP 8.0 + Vite UI)</text>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="440" y="168" width="290" height="130" rx="10" fill="url(#glass-cyan)" stroke="#67e8f9" stroke-width="1.1"/>
+      <text x="456" y="191" font-size="13" font-weight="700" fill="#0e7490">QNX Cross-Compile Toolchain</text>
+      <text x="456" y="213" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">source ~/qnx800/qnxsdp-env.sh</text>
+      <text x="456" y="232" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">cmake --preset qnx-x86_64</text>
+      <text x="456" y="251" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">cmake --preset qnx-aarch64le</text>
+      <text x="456" y="275" font-size="10.5" fill="#475569">qcc / q++ binaries deployed via scp</text>
+    </g>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="440" y="314" width="290" height="118" rx="10" fill="url(#glass-amber)" stroke="#fcd34d" stroke-width="1.1"/>
+      <text x="456" y="337" font-size="13" font-weight="700" fill="#92400e">Telemetry Bridge &amp; Deploy Script</text>
+      <text x="456" y="359" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">scripts/verify_qnx_qemu.sh</text>
+      <text x="456" y="378" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">scripts/apex_mock_bridge.py</text>
+      <text x="456" y="397" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">ws://127.0.0.1:9092/apex</text>
+      <text x="456" y="417" font-size="10.5" fill="#475569">Polls /dev/vehicle/state over SSH :2222</text>
+    </g>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="440" y="448" width="290" height="106" rx="10" fill="url(#glass-emerald)" stroke="#6ee7b7" stroke-width="1.1"/>
+      <text x="456" y="471" font-size="13" font-weight="700" fill="#065f46">Apex-SDV Cockpit Dashboard</text>
+      <text x="456" y="493" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">ui/ (React + Vite @ :5173)</text>
+      <text x="456" y="512" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">Laya | ReAct Traces | 100Hz Rules</text>
+      <text x="456" y="534" font-size="10.5" fill="#475569">Live QEMU mode or offline preview</text>
+    </g>
+  </g>
+
+  <!-- Column 3: QNX OS 8.0 Target -->
+  <g filter="url(#glass-shadow)">
+    <rect x="802" y="96" width="354" height="476" rx="14" fill="url(#glass-white)" stroke="#6ee7b7" stroke-width="1.3"/>
+    <rect x="802" y="96" width="354" height="5" rx="2.5" fill="#10B981"/>
+    <text x="822" y="130" font-size="16" font-weight="700" fill="#05080C">3. QNX OS 8.0 Target (QEMU / SoC)</text>
+    <text x="822" y="149" font-size="11.5" font-weight="600" fill="#64748b">6 vCPUs · Core Isolation · Native Resource Managers</text>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="822" y="168" width="314" height="118" rx="10" fill="url(#glass-emerald)" stroke="#6ee7b7" stroke-width="1.2"/>
+      <text x="838" y="191" font-size="13" font-weight="700" fill="#065f46">Tier 0 · RT Core 0 (SCHED_FIFO 50)</text>
+      <text x="838" y="213" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">vehicle_rm → /dev/vehicle/*</text>
+      <text x="838" y="232" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">100 Hz timer_create + mlockall</text>
+      <text x="838" y="251" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">coolant_pump_drv + slog2info</text>
+      <text x="838" y="271" font-size="10.5" font-weight="700" fill="#047857">0.0 ms Runtime AI Latency</text>
+    </g>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="822" y="302" width="314" height="114" rx="10" fill="url(#glass-cyan)" stroke="#67e8f9" stroke-width="1.2"/>
+      <text x="838" y="325" font-size="13" font-weight="700" fill="#0e7490">Tier 1 · Core 1 (SCHED_FIFO 38–40)</text>
+      <text x="838" y="347" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">ladecided :8081 (Laya 421M FP16)</text>
+      <text x="838" y="366" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">laya_router (~33 ms auto|review)</text>
+      <text x="838" y="385" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">sim_telemetry (100 Hz EV plant)</text>
+      <text x="838" y="403" font-size="10.5" fill="#475569">onnxruntime 1.24.4-r0 QNX APK</text>
+    </g>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="822" y="432" width="314" height="122" rx="10" fill="url(#glass-violet)" stroke="#c4b5fd" stroke-width="1.2"/>
+      <text x="838" y="455" font-size="13" font-weight="700" fill="#5b21b6">Tier 2A/2B · Cores 2–5 (SCHED_RR 10/12)</text>
+      <text x="838" y="477" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">llama-server --mmproj :8080</text>
+      <text x="838" y="496" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">vlm_worker (procmgr_ability)</text>
+      <text x="838" y="515" font-size="11" fill="#1e293b" font-family="Share Tech Mono, Cascadia Mono, Consolas, monospace">apex_agents (PitWall|WrenchOS|Forge)</text>
+      <text x="838" y="537" font-size="10.5" fill="#475569">llama.cpp 0.0.9006-r1 · mask 0x3C</text>
+    </g>
+  </g>
+
+  <!-- Connecting Arrows -->
+  <path d="M 368 232 H 416" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-violet)"/>
+  <path d="M 368 362 H 416" fill="none" stroke="#009bb3" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <path d="M 750 232 H 798" fill="none" stroke="#009bb3" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <path d="M 798 370 H 754" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+  <text x="774" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e7490">scp</text>
+  <text x="774" y="358" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">WS</text>
+
+  <!-- Footer -->
+  <text x="44" y="598" font-size="11.5" font-weight="600" fill="#64748b">
+    QNX Apex-SDV · Apache-2.0 · QNX is a descriptor only; not affiliated with BlackBerry/QNX. QEMU timing is relative (Grade C).
+  </text>
+</svg>
