@@ -28,16 +28,18 @@ Software-Defined Vehicles (SDVs) face a structural conflict between AI adaptabil
 
 **QNX Apex-SDV** resolves this on **QNX OS 8.0** by modeling the vehicle as a **4-Tier Cognitive-Deterministic OS** where every AI tier earns its keep and **zero AI runs in the 100 Hz actuation loop**.
 
-![QNX Apex-SDV 4-Tier Cognitive-Deterministic Architecture](docs/assets/apex-sdv-architecture.svg)
+![QNX Apex-SDV 4-Tier Cognitive-Deterministic Architecture](https://raw.githubusercontent.com/KhyatiNinad/qnx-apex-sdv/main/docs/assets/apex-sdv-architecture.svg)
 
 ---
 
 ## Business Value & Real-World Impact
 
-1. **Calibrated System 1 Reflexes (~33 ms, Grade C) vs. Escalated Reasoning:** Routine highway cruising stays in **Laya** `route: "auto"` (0 ReAct steps). Only novel terrain, elevated fault scores, or natural-language requests escalate to `route: "review"`.
-2. **Adaptive AWD & Regen Dynamics (`PitWall`):** Combines local VLM road-surface perception (`WET_GRAVEL`, `MUD`, `ICE`) with deterministic grip and weight-transfer equations to tune torque split (`50/50`) and regen braking (`35%`) without cloud connectivity.
-3. **Self-Healing Subsystem Recovery (`WrenchOS`):** Distinguishes root causes from downstream thermal symptoms by inspecting `/dev/vehicle/thermal` and `slog2`, respawns crashed QNX user-space drivers (`coolant_pump_drv`), and applies bounded limp-home profiles (`1.2 kW` HVAC cap).
-4. **Safe Natural-Language Programmability (`TorqueForge`):** Compiles plain-language requests into typed JSON state-machine rules validated against hard safety invariants (`INV-LIGHT-01`, `INV-MIRROR-01`, `INV-VEL-01`, `INV-TORQUE-01`). Rejected rules self-correct and hot-deploy to the 100 Hz C engine, where measured `apex_eval_100hz_tick()` execution completes in **`51.51 µs` p99** with **`851.79 µs` p99** 100 Hz loop period deviation across 512 samples (**Grade C — QEMU Emulated** application telemetry).
+**QNX Apex-SDV** is a self-healing, self-tuning Software-Defined Vehicle (SDV) platform built on QNX OS 8.0 that brings onboard AI adaptability to vehicles without ever slowing down real-time driving control. Routine cruising runs on fast reflex checks, while specialist AI agents step in only when needed to adapt traction to changing roads, recover crashed drivers automatically, or safely turn plain-English requests into verified vehicle rules.
+
+- **Keeps Control Loops Fast & Predictable:** Routine highway driving stays on a lightweight System 1 router (`~33 ms`, Grade C, `0` agent steps), reserving heavier vision and agent reasoning strictly for novel road hazards, faults, or custom rules.
+- **Improves Traction & Safety Offline:** Combines onboard road-surface recognition (`WET_GRAVEL`, `MUD`, `ICE`) with deterministic physics to tune AWD torque split (`50/50`) and regen braking (`35%`) with zero cloud connection.
+- **Reduces Downtime With Self-Healing Recovery:** Instead of leaving drivers with a generic warning light, `WrenchOS` pinpoints root-cause thermal faults, respawns crashed user-space drivers (`coolant_pump_drv`), and applies safe limp-home power limits (`1.2 kW` HVAC cap).
+- **Enables Safe Natural-Language Vehicle Customization:** Translates plain-English fleet or driver rules into verified C state-machine rules—rejecting unsafe requests (`INV-LIGHT-01`) before hot-deploying to a 100 Hz engine measured at **`51.51 µs` p99** rule execution (**Grade C — QEMU Emulated**).
 
 ---
 
