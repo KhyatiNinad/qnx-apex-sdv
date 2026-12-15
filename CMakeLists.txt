@@ -21,11 +21,11 @@ option(APEX_WITH_LADECIDE "Link libladecide from qnx-decision-inference" ON)
 option(APEX_FETCH_DEPS "Fetch missing dependencies from GitHub via FetchContent when deps/ is absent" ON)
 
 set(APEX_VLM_GIT_REPOSITORY "https://github.com/KhyatiNinad/qnx-vlm-pipeline.git" CACHE STRING "Git URL for qnx-vlm-pipeline")
-set(APEX_VLM_GIT_TAG "main" CACHE STRING "Git tag/branch/SHA for qnx-vlm-pipeline")
+set(APEX_VLM_GIT_TAG "3984b73d20d8c614742fd85e61da304c0b1780da" CACHE STRING "Pinned commit SHA for qnx-vlm-pipeline")
 set(APEX_AGENT_RUNTIME_GIT_REPOSITORY "https://github.com/KhyatiNinad/qnx-agent-runtime.git" CACHE STRING "Git URL for qnx-agent-runtime")
-set(APEX_AGENT_RUNTIME_GIT_TAG "main" CACHE STRING "Git tag/branch/SHA for qnx-agent-runtime")
+set(APEX_AGENT_RUNTIME_GIT_TAG "38c9328fa7fd490a3ff2eb81f3cb54c31b920687" CACHE STRING "Pinned commit SHA for qnx-agent-runtime")
 set(APEX_LADECIDE_GIT_REPOSITORY "https://github.com/KhyatiNinad/qnx-decision-inference.git" CACHE STRING "Git URL for qnx-decision-inference")
-set(APEX_LADECIDE_GIT_TAG "main" CACHE STRING "Git tag/branch/SHA for qnx-decision-inference")
+set(APEX_LADECIDE_GIT_TAG "1a21a0932d385d5465d3fb6e31a22f05fd86d458" CACHE STRING "Pinned commit SHA for qnx-decision-inference")
 
 # Phase 1: Pure C11 deterministic 100 Hz vehicle core & rule verifier
 add_library(apex_core STATIC
