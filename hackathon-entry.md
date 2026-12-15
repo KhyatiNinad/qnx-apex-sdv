@@ -6,11 +6,11 @@
 > **Demo Video:** https://youtu.be/uT8jsSBdXu0  
 > **License:** Apache-2.0
 >
-> **Build & Run Instructions (QNX Version, Target & Toolchain):**
-> - **QNX Version:** QNX OS 8.0 / QNX SDP 8.0.0 (`qnx800`)
-> - **Target:** QEMU `x86_64` with KVM (`QSTI` image, 6 vCPUs, 8 GB RAM, SSH `127.0.0.1:2222`; cross-compilation also supports `aarch64le`)
-> - **Toolchain:** QNX SDP 8.0 `qcc` / `q++` (`C11` + `C++17`, `gcc_ntox86_64` / `gcc_ntoaarch64le`), CMake 3.20+ (`CMakePresets.json`), QNX `llama.cpp` (`0.0.9006-r1`) + `onnxruntime` (`1.24.4-r0`) APKs, and Node.js 18+ (Cockpit UI)
-> - **Quick Build & Run:** `source ~/qnx800/qnxsdp-env.sh && cmake --preset qnx-x86_64 && cmake --build build-qnx -j`, stage & verify binaries via `bash scripts/verify_qnx_qemu.sh`, start all 4 tiers with `sh /tmp/apex_verify/init_apex_rt.sh` on QNX QEMU, then start `python3 scripts/apex_mock_bridge.py --port 9092` and `cd ui && npm install && npm run dev` (`http://127.0.0.1:5173`). Full steps in [installation-guide.md](installation-guide.md) and [docs/QNX_SETUP.md](docs/QNX_SETUP.md).
+> Build & Run Instructions (QNX Version, Target & Toolchain):
+> - QNX Version: QNX OS 8.0 / QNX SDP 8.0.0 (`qnx800`)
+> - Target: QEMU `x86_64` with KVM (`QSTI` image, 6 vCPUs, 8 GB RAM, SSH `127.0.0.1:2222`; cross-compilation also supports `aarch64le`)
+> - Toolchain: QNX SDP 8.0 `qcc` / `q++` (`C11` + `C++17`, `gcc_ntox86_64` / `gcc_ntoaarch64le`), CMake 3.20+ (`CMakePresets.json`), QNX `llama.cpp` (`0.0.9006-r1`) + `onnxruntime` (`1.24.4-r0`) APKs, and Node.js 18+ (Cockpit UI)
+> - Quick Build & Run: `git clone --recurse-submodules https://github.com/KhyatiNinad/qnx-apex-sdv && cd qnx-apex-sdv && source ~/qnx800/qnxsdp-env.sh && cmake --preset qnx-x86_64 && cmake --build build-qnx -j`, stage & verify binaries via `bash scripts/verify_qnx_qemu.sh`, start all 4 tiers with `sh /tmp/apex_verify/init_apex_rt.sh` on QNX QEMU, then start `python3 scripts/apex_mock_bridge.py --port 9092` and `cd ui && npm install && npm run dev` (`http://127.0.0.1:5173`). Full steps in [installation-guide.md](installation-guide.md) and [docs/QNX_SETUP.md](docs/QNX_SETUP.md).
 >
 > **Main Technology Requirement (QNX OS 8.0 Integration):**
 > - QNX Products Used & Role: Licensed via QNX Everywhere, cross-compiled with QNX SDP 8.0 (`qcc`/`q++`), running on QNX Neutrino RTOS 8.0 (QSTI QEMU `x86_64` KVM, `aarch64le`-ready). Implements a native QNX Resource Manager (`/dev/vehicle/{state,chassis,thermal,rules,events}`), Neutrino pulses & message passing (`ChannelCreate(_NTO_CHF_PRIVATE)`, `_NTO_CHF_DISCONNECT | _NTO_CHF_COID_DISCONNECT`, `timer_create(CLOCK_MONOTONIC)`, `SIGEV_PULSE_INIT`, `MsgReceivePulse`), real-time scheduling + core pinning (`SCHED_FIFO` `50`/`40`/`38` vs. `SCHED_RR` `10`/`12`, `ThreadCtl(_NTO_TCTL_RUNMASK)`), `ClockCycles()`, `mlockall`, off-core `posix_spawn()`, `slog2` (`slog2info -w`), `procmgr_ability()`, and QNX Ports APKs (`llama.cpp 0.0.9006-r1` + `onnxruntime 1.24.4-r0`).
