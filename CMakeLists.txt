@@ -11,12 +11,21 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+include(FetchContent)
 find_package(Threads REQUIRED)
 
 option(APEX_BUILD_TESTS "Build QNX Apex-SDV unit and integration tests" ON)
 option(APEX_WITH_VLM_PIPELINE "Link vlm_core from qnx-vlm-pipeline" ON)
 option(APEX_WITH_AGENT_RUNTIME "Link qnx_agent_runtime::sdk from qnx-agent-runtime" ON)
 option(APEX_WITH_LADECIDE "Link libladecide from qnx-decision-inference" ON)
+option(APEX_FETCH_DEPS "Fetch missing dependencies from GitHub via FetchContent when deps/ is absent" ON)
+
+set(APEX_VLM_GIT_REPOSITORY "https://github.com/KhyatiNinad/qnx-vlm-pipeline.git" CACHE STRING "Git URL for qnx-vlm-pipeline")
+set(APEX_VLM_GIT_TAG "main" CACHE STRING "Git tag/branch/SHA for qnx-vlm-pipeline")
+set(APEX_AGENT_RUNTIME_GIT_REPOSITORY "https://github.com/KhyatiNinad/qnx-agent-runtime.git" CACHE STRING "Git URL for qnx-agent-runtime")
+set(APEX_AGENT_RUNTIME_GIT_TAG "main" CACHE STRING "Git tag/branch/SHA for qnx-agent-runtime")
+set(APEX_LADECIDE_GIT_REPOSITORY "https://github.com/KhyatiNinad/qnx-decision-inference.git" CACHE STRING "Git URL for qnx-decision-inference")
+set(APEX_LADECIDE_GIT_TAG "main" CACHE STRING "Git tag/branch/SHA for qnx-decision-inference")
 
 # Phase 1: Pure C11 deterministic 100 Hz vehicle core & rule verifier
 add_library(apex_core STATIC
@@ -36,13 +45,21 @@ endif()
 
 target_link_libraries(apex_core PUBLIC m)
 
-# 1. Resolve qnx-vlm-pipeline (deps/ submodule or sibling ../entry-04-vlm-pipeline)
+# 1. Resolve qnx-vlm-pipeline (deps/ submodule or GitHub FetchContent)
 set(_HAS_VLM_PIPELINE OFF)
 if(APEX_WITH_VLM_PIPELINE)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/deps/qnx-vlm-pipeline/CMakeLists.txt")
         set(_VLM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/deps/qnx-vlm-pipeline")
-    elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../entry-04-vlm-pipeline/CMakeLists.txt")
-        set(_VLM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../entry-04-vlm-pipeline")
+    elseif(APEX_FETCH_DEPS)
+        FetchContent_Declare(
+            qnx_vlm_pipeline_ext
+            GIT_REPOSITORY "${APEX_VLM_GIT_REPOSITORY}"
+            GIT_TAG "${APEX_VLM_GIT_TAG}"
+        )
+        FetchContent_Populate(qnx_vlm_pipeline_ext)
+        if(EXISTS "${qnx_vlm_pipeline_ext_SOURCE_DIR}/CMakeLists.txt")
+            set(_VLM_DIR "${qnx_vlm_pipeline_ext_SOURCE_DIR}")
+        endif()
     endif()
     if(DEFINED _VLM_DIR)
         set(QNX_VLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -51,13 +68,21 @@ if(APEX_WITH_VLM_PIPELINE)
     endif()
 endif()
 
-# 2. Resolve qnx-agent-runtime (deps/ submodule or sibling ../entry-05-agent-runtime)
+# 2. Resolve qnx-agent-runtime (deps/ submodule or GitHub FetchContent)
 set(_HAS_AGENT_RUNTIME OFF)
 if(APEX_WITH_AGENT_RUNTIME)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/deps/qnx-agent-runtime/CMakeLists.txt")
         set(_AR_DIR "${CMAKE_CURRENT_SOURCE_DIR}/deps/qnx-agent-runtime")
-    elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../entry-05-agent-runtime/CMakeLists.txt")
-        set(_AR_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../entry-05-agent-runtime")
+    elseif(APEX_FETCH_DEPS)
+        FetchContent_Declare(
+            qnx_agent_runtime_ext
+            GIT_REPOSITORY "${APEX_AGENT_RUNTIME_GIT_REPOSITORY}"
+            GIT_TAG "${APEX_AGENT_RUNTIME_GIT_TAG}"
+        )
+        FetchContent_Populate(qnx_agent_runtime_ext)
+        if(EXISTS "${qnx_agent_runtime_ext_SOURCE_DIR}/CMakeLists.txt")
+            set(_AR_DIR "${qnx_agent_runtime_ext_SOURCE_DIR}")
+        endif()
     endif()
     if(DEFINED _AR_DIR)
         set(QNX_AGENT_RUNTIME_BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -66,13 +91,21 @@ if(APEX_WITH_AGENT_RUNTIME)
     endif()
 endif()
 
-# 3. Resolve qnx-decision-inference / libladecide (deps/ submodule or sibling ../entry-03-decision-inference)
+# 3. Resolve qnx-decision-inference / libladecide (deps/ submodule or GitHub FetchContent)
 set(_HAS_LADECIDE OFF)
 if(APEX_WITH_LADECIDE)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/deps/qnx-decision-inference/libladecide/CMakeLists.txt")
         set(_LADECIDE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/deps/qnx-decision-inference/libladecide")
-    elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../entry-03-decision-inference/libladecide/CMakeLists.txt")
-        set(_LADECIDE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../entry-03-decision-inference/libladecide")
+    elseif(APEX_FETCH_DEPS)
+        FetchContent_Declare(
+            qnx_decision_inference_ext
+            GIT_REPOSITORY "${APEX_LADECIDE_GIT_REPOSITORY}"
+            GIT_TAG "${APEX_LADECIDE_GIT_TAG}"
+        )
+        FetchContent_Populate(qnx_decision_inference_ext)
+        if(EXISTS "${qnx_decision_inference_ext_SOURCE_DIR}/libladecide/CMakeLists.txt")
+            set(_LADECIDE_ROOT "${qnx_decision_inference_ext_SOURCE_DIR}/libladecide")
+        endif()
     endif()
     if(DEFINED _LADECIDE_ROOT)
         add_subdirectory("${_LADECIDE_ROOT}" qnx_ladecide_build EXCLUDE_FROM_ALL)

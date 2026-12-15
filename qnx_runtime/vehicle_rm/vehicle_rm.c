@@ -3,7 +3,7 @@
  *
  * Design highlights:
  * - Registers /dev/vehicle/{state,chassis,thermal,rules,events} via resmgr_attach().
- * - Channel created with _NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT | _NTO_CHF_COID_DISCONNECT.
+ * - Channel created with _NTO_CHF_DISCONNECT | _NTO_CHF_COID_DISCONNECT (decoupled RT tick thread).
  * - Dedicated 100 Hz SCHED_FIFO prio 50 thread pinned to Core 0 (mlockall, zero malloc).
  * - DCMD_VEH_RESPAWN_PUMP signals a dedicated low-priority supervisor thread (pinned off Core 0)
  *   to call posix_spawn(); never calls posix_spawn() inside the 100 Hz RT thread.
@@ -72,6 +72,39 @@ static char                g_pump_bin[256] = "/opt/apex/bin/coolant_pump_drv";
 static char                g_events[EVENT_LOG_LINES][EVENT_LINE_LEN];
 static int                 g_event_head = 0;
 
+/* Bounded zero-malloc timing samples for 100 Hz Grade-C execution & cadence telemetry */
+#define TIMING_WINDOW 512
+static uint32_t            g_exec_ns[TIMING_WINDOW];
+static uint32_t            g_jitter_ns[TIMING_WINDOW];
+static uint32_t            g_sample_count = 0;
+
+static int cmp_u32(const void *a, const void *b) {
+    uint32_t va = *(const uint32_t *)a;
+    uint32_t vb = *(const uint32_t *)b;
+    return (va > vb) - (va < vb);
+}
+
+static void compute_p99_us(double *out_exec_p99_us, double *out_jitter_p99_us, uint32_t *out_n) {
+    uint32_t n = g_sample_count < TIMING_WINDOW ? g_sample_count : TIMING_WINDOW;
+    if (n == 0) {
+        *out_exec_p99_us = 0.0;
+        *out_jitter_p99_us = 0.0;
+        *out_n = 0;
+        return;
+    }
+    uint32_t tmp_e[TIMING_WINDOW];
+    uint32_t tmp_j[TIMING_WINDOW];
+    memcpy(tmp_e, g_exec_ns, n * sizeof(uint32_t));
+    memcpy(tmp_j, g_jitter_ns, n * sizeof(uint32_t));
+    qsort(tmp_e, n, sizeof(uint32_t), cmp_u32);
+    qsort(tmp_j, n, sizeof(uint32_t), cmp_u32);
+    uint32_t idx = (n * 99u) / 100u;
+    if (idx >= n) idx = n - 1;
+    *out_exec_p99_us = (double)tmp_e[idx] / 1000.0;
+    *out_jitter_p99_us = (double)tmp_j[idx] / 1000.0;
+    *out_n = n;
+}
+
 static void record_event(const char *msg) {
     pthread_mutex_lock(&g_state_mtx);
     snprintf(g_events[g_event_head], EVENT_LINE_LEN, "%s", msg ? msg : "");
@@ -103,7 +136,7 @@ static void *rt_100hz_thread(void *arg) {
     pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
     pin_to_core(0);
 
-    int tick_chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY);
+    int tick_chid = ChannelCreate(_NTO_CHF_PRIVATE);
     if (tick_chid < 0) return NULL;
     int coid = ConnectAttach(0, 0, tick_chid, _NTO_SIDE_CHANNEL, 0);
     if (coid < 0) {
@@ -128,12 +161,29 @@ static void *rt_100hz_thread(void *arg) {
     its.it_interval.tv_nsec = 10000000L;
     timer_settime(tid, 0, &its, NULL);
 
+    uint64_t cps = SYSPAGE_ENTRY(qtime)->cycles_per_sec;
+    if (cps == 0) cps = 1000000000ULL;
+    uint64_t prev_tick_cyc = 0;
+
     while (g_running) {
         struct _pulse pulse;
         int rcvid = MsgReceivePulse(tick_chid, &pulse, sizeof(pulse), NULL);
         if (rcvid == 0 && pulse.code == PULSE_TICK_100HZ) {
+            uint64_t t0 = ClockCycles();
             pthread_mutex_lock(&g_state_mtx);
             apex_eval_100hz_tick(&g_engine, &g_state);
+            uint64_t t1 = ClockCycles();
+            uint64_t exec_ns = ((__uint128_t)(t1 - t0) * 1000000000ULL) / cps;
+            uint64_t jitter_ns = 0;
+            if (prev_tick_cyc != 0) {
+                uint64_t period_ns = ((__uint128_t)(t0 - prev_tick_cyc) * 1000000000ULL) / cps;
+                jitter_ns = period_ns >= 10000000ULL ? (period_ns - 10000000ULL) : (10000000ULL - period_ns);
+            }
+            prev_tick_cyc = t0;
+            uint32_t slot = g_sample_count % TIMING_WINDOW;
+            g_exec_ns[slot] = exec_ns > 0xFFFFFFFFULL ? 0xFFFFFFFFU : (uint32_t)exec_ns;
+            g_jitter_ns[slot] = jitter_ns > 0xFFFFFFFFULL ? 0xFFFFFFFFU : (uint32_t)jitter_ns;
+            g_sample_count++;
             pthread_mutex_unlock(&g_state_mtx);
         }
     }
@@ -221,11 +271,15 @@ static int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb) {
                 g_state.inverter_c, g_state.coolant_c, g_state.pump_alive ? "true" : "false",
                 g_state.hvac_kw, g_state.limp_active ? "true" : "false");
             break;
-        case NODE_RULES:
+        case NODE_RULES: {
+            double exec_p99_us = 0.0, jitter_p99_us = 0.0;
+            uint32_t n_samp = 0;
+            compute_p99_us(&exec_p99_us, &jitter_p99_us, &n_samp);
             len = snprintf(buf, sizeof(buf),
-                "{\"rule_count\":%d,\"last_fired_mask\":%u}\n",
-                g_engine.rule_count, g_engine.last_fired_mask);
+                "{\"rule_count\":%d,\"last_fired_mask\":%u,\"samples\":%u,\"exec_p99_us\":%.2f,\"tick_jitter_p99_us\":%.2f}\n",
+                g_engine.rule_count, g_engine.last_fired_mask, n_samp, exec_p99_us, jitter_p99_us);
             break;
+        }
         case NODE_EVENTS: {
             int pos = 0;
             for (int i = 0; i < EVENT_LOG_LINES; ++i) {
@@ -349,7 +403,7 @@ int main(int argc, char *argv[]) {
     g_state.headlights_on = 1;
     apex_rule_engine_init(&g_engine);
 
-    g_chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY | _NTO_CHF_DISCONNECT | _NTO_CHF_COID_DISCONNECT);
+    g_chid = ChannelCreate(_NTO_CHF_DISCONNECT | _NTO_CHF_COID_DISCONNECT);
     if (g_chid < 0) {
         perror("ChannelCreate");
         return 1;

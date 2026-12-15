@@ -1,6 +1,7 @@
 # Developer Guide — QNX Apex-SDV (`qnx-apex-sdv`)
 
-> **Target:** QNX OS 8.0 (`qcc`/`q++`, C11 + C++17) & Linux/WSL2 Host (`gcc`/`g++`)
+> **Target:** QNX OS 8.0 (`qcc`/`q++`, C11 + C++17) & Linux/WSL2 Host (`gcc`/`g++`)  
+> **Prerequisites:** See [`QNX_SETUP.md`](QNX_SETUP.md) for QNX QEMU, `llama.cpp`, `onnxruntime`, and model setup, and [`../installation-guide.md`](../installation-guide.md) for build steps.
 
 ---
 
@@ -44,7 +45,7 @@ The React Cockpit ([`ApexSdvCockpit.tsx`](../ui/src/components/ApexSdvCockpit.ts
   - `SCENARIO_WET_GRAVEL`: Invokes `laya_router --laya-url http://127.0.0.1:8081/v1/systemone --surface WET_GRAVEL --slip 0.29` and `vlm_worker --server 127.0.0.1:8080 --allow-stub --scene WET_GRAVEL --image-rgb /tmp/apex_verify/road_wet_gravel.rgb`.
   - `SCENARIO_PUMP_FAULT`: Runs `sudo -n slay -f -Q coolant_pump_drv`, respawns `coolant_pump_drv`, reads `/dev/vehicle/thermal`, and runs `test_e2e_3acts`.
   - `COMPILE_NL_RULE`: Invokes `laya_router --prompt ...`, then `apex_agents --demo --policy /tmp/apex_verify/apex_policy.yaml` and `test_e2e_3acts` (demonstrating `INV-LIGHT-01` rejection, self-correction, and hot-deploy).
-  - `TRIGGER_THERMAL_85`: Reads `/dev/vehicle/rules` to confirm the 100 Hz compiled rule fires with `0.0 ms` runtime AI.
+  - `TRIGGER_THERMAL_85`: Reads `/dev/vehicle/rules` to confirm the 100 Hz compiled rule fires (`51.51 µs` p99 execution, `851.79 µs` p99 loop cadence deviation, Grade C) without runtime AI in the hot loop.
 
 ---
 
